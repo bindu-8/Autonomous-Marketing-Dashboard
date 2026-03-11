@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 225 25% 6%;
+    --foreground: 210 20% 92%;
+
+    --card: 225 22% 9%;
+    --card-foreground: 210 20% 92%;
+
+    --popover: 225 22% 9%;
+    --popover-foreground: 210 20% 92%;
+
+    --primary: 168 80% 50%;
+    --primary-foreground: 225 25% 6%;
+
+    --secondary: 225 18% 14%;
+    --secondary-foreground: 210 20% 85%;
+
+    --muted: 225 18% 14%;
+    --muted-foreground: 220 12% 55%;
+
+    --accent: 260 70% 60%;
+    --accent-foreground: 210 20% 92%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 210 40% 98%;
+
+    --success: 145 65% 45%;
+    --warning: 38 92% 55%;
+
+    --border: 225 15% 16%;
+    --input: 225 15% 16%;
+    --ring: 168 80% 50%;
+
+    --radius: 0.75rem;
+
+    --chart-1: 168 80% 50%;
+    --chart-2: 260 70% 60%;
+    --chart-3: 38 92% 55%;
+    --chart-4: 340 75% 55%;
+    --chart-5: 200 80% 55%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(168 80% 50%), hsl(260 70% 60%));
+    --gradient-card: linear-gradient(145deg, hsl(225 22% 9%), hsl(225 22% 12%));
+    --shadow-glow: 0 0 20px hsl(168 80% 50% / 0.15), 0 0 60px hsl(168 80% 50% / 0.05);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --font-heading: 'Space Grotesk', system-ui, sans-serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background-color: hsl(var(--primary) / 0.2);
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    background: hsl(var(--card) / 0.6);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+
+  .glow-primary {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .font-heading {
+    font-family: var(--font-heading);
+  }
+
+  .font-body {
+    font-family: var(--font-body);
+  }
+}
